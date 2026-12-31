@@ -10,13 +10,13 @@ const NOBO_CONFIG = {
 
   // Akun dan repo GitHub aplikasi
   GITHUB_OWNER: "lintarrezha",
-  GITHUB_REPO: "Nobo",
+  GITHUB_REPO: "Noboland", // repo publik berisi web dan installer, tanpa source aplikasi
 
   // Nama file installer di GitHub Releases (harus sama persis dengan aset rilis)
   INSTALLER_FILE_NAME: "NoboSetup.exe",
 
-  // TODO (saat deploy): alamat final situs, diakhiri "/". Dipakai untuk Open Graph (lihat index.html).
-  SITE_URL: "",
+  // Alamat final situs, diakhiri "/". Dipakai untuk Open Graph (lihat index.html).
+  SITE_URL: "https://lintarrezha.github.io/Noboland/",
 
   // Alamat dukungan developer (sama dengan AppInfo.DonationUrl di aplikasi). Kosongkan untuk menyembunyikan tautannya.
   SUPPORT_URL: "https://sociabuzz.com/lintarrezha/tribe",

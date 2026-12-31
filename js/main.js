@@ -11,10 +11,8 @@
   function applyLinks() {
     var links = {
       "hero-download": NOBO_CONFIG.LATEST_RELEASE_URL,
-      "hero-github": NOBO_CONFIG.REPO_URL,
-      "nav-github": NOBO_CONFIG.REPO_URL,
+      "hero-support": NOBO_CONFIG.SUPPORT_URL,
       "foot-issues": NOBO_CONFIG.ISSUES_URL,
-      "foot-license": NOBO_CONFIG.LICENSE_URL,
       "foot-support": NOBO_CONFIG.SUPPORT_URL,
       "dl-support": NOBO_CONFIG.SUPPORT_URL,
     };
@@ -292,4 +290,15 @@
   setupLanguage();
   loadRelease();
   setupMenu();
+})();
+
+// Elemen muncul halus saat digulir (dilewati bila pengguna mengurangi gerak)
+(function () {
+  if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".section h2, .feature, .stat, .pv-grid > div, .dl-card").forEach(function (el) {
+    el.classList.add("rv"); io.observe(el);
+  });
 })();

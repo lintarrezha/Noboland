@@ -4,23 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nobo: a floating island for your Windows desktop</title>
-  <meta name="description" content="Nobo turns the top edge of Windows 10 and 11 into a small island for music, timers, tasks, files and quick settings. Free and open source.">
+  <meta name="description" content="Nobo turns the top edge of Windows 10 and 11 into a small island for music, timers, tasks, files and quick settings. Free to download.">
   <meta name="theme-color" content="#000000">
 
-  <!-- Open Graph dan Twitter. Nilai yang butuh alamat situs final ada di komentar TODO di bawah. -->
+  <!-- Open Graph dan Twitter. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nobo">
   <meta property="og:title" content="Nobo: a floating island for your Windows desktop">
-  <meta property="og:description" content="A small island at the top of your Windows screen for music, timers, tasks, files and quick settings. Free and open source.">
+  <meta property="og:description" content="A small island at the top of your Windows screen for music, timers, tasks, files and quick settings. Free to download.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nobo logo next to the name Nobo">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- TODO (saat deploy): ganti ALAMAT-SITUS dengan alamat GitHub Pages final (diakhiri "/"), lalu hapus tanda komentar:
-  <link rel="canonical" href="ALAMAT-SITUS">
-  <meta property="og:url" content="ALAMAT-SITUS">
-  <meta property="og:image" content="ALAMAT-SITUS/assets/og-image.png">
-  -->
+  <link rel="canonical" href="https://lintarrezha.github.io/Noboland/">
+  <meta property="og:url" content="https://lintarrezha.github.io/Noboland/">
+  <meta property="og:image" content="https://lintarrezha.github.io/Noboland/assets/og-image.png">
 
   <!-- Ikon dan manifest (logo Nobo) -->
   <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
@@ -48,7 +46,6 @@
         <a href="#customize" data-i18n="nav.customize">Customize</a>
         <a href="#download" data-i18n="nav.download">Download</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
-        <a id="nav-github" href="https://github.com/lintarrezha/Nobo" data-i18n="nav.github">GitHub</a>
       </nav>
 
       <div class="nav-tools">
@@ -67,16 +64,16 @@
 
     <!-- ========== HERO ========== -->
     <section class="hero">
-      <a class="release-pill" id="release-pill" href="https://github.com/lintarrezha/Nobo/releases/latest" hidden><span data-i18n="hero.release">Latest release:</span> <b></b></a>
+      <a class="release-pill" id="release-pill" href="https://github.com/lintarrezha/Noboland/releases/latest" hidden><span data-i18n="hero.release">Latest release:</span> <b></b></a>
       <h1><span data-i18n="hero.title">A quiet island</span> <span class="h1-dim" data-i18n="hero.title2">at the top of your screen.</span></h1>
       <p class="hero-sub" data-i18n="hero.sub">Nobo turns the top edge of Windows 10 and 11 into a small island for music, timers, tasks, files and quick settings. Hover to open it, move away to close it.</p>
 
       <div class="hero-actions">
         <!-- href final diisi dari config.js oleh main.js -->
-        <a id="hero-download" class="btn btn-primary" href="https://github.com/lintarrezha/Nobo/releases/latest" data-i18n="hero.download">Download for Windows</a>
-        <a id="hero-github" class="btn btn-ghost" href="https://github.com/lintarrezha/Nobo" data-i18n="hero.github">View on GitHub</a>
+        <a id="hero-download" class="btn btn-primary" href="https://github.com/lintarrezha/Noboland/releases/latest" data-i18n="hero.download">Download for Windows</a>
+        <a id="hero-support" rel="noopener" class="btn btn-ghost" href="https://sociabuzz.com/lintarrezha/tribe" data-i18n="hero.github">Support Nobo</a>
       </div>
-      <p class="hero-note" data-i18n="hero.note">Free and open source. Windows 10 (version 2004 or newer) and Windows 11, 64-bit.</p>
+      <p class="hero-note" data-i18n="hero.note">Free. Windows 10 (version 2004 or newer) and Windows 11, 64-bit.</p>
 
       <!-- Layar tiruan tempat island demo tampil -->
       <div class="stage" id="stage">
@@ -266,7 +263,7 @@
       <div class="dl-card">
         <div class="dl-main">
           <!-- href dan status diisi oleh main.js dari GitHub API; tanpa JS tombol tetap menuju halaman rilis -->
-          <a id="dl-button" class="btn btn-primary" href="https://github.com/lintarrezha/Nobo/releases" data-i18n="dl.button">Download installer</a>
+          <a id="dl-button" class="btn btn-primary" href="https://github.com/lintarrezha/Noboland/releases" data-i18n="dl.button">Download installer</a>
           <p class="dl-status" id="dl-status" data-i18n="dl.status.soon">No release was found yet, so this button opens the releases page.</p>
         </div>
         <dl class="dl-meta">
@@ -275,29 +272,12 @@
           <div><dt data-i18n="dl.date">Released</dt><dd data-dl="date">&ndash;</dd></div>
           <div><dt data-i18n="dl.req">Requires</dt><dd data-i18n="dl.req.v">Windows 10 (2004 or newer) or Windows 11, 64-bit</dd></div>
         </dl>
-        <p class="muted small" data-i18n="dl.only">Download Nobo only from this page or the official GitHub Releases page. Do not trust copies from other sites.</p>
+        <p class="muted small" data-i18n="dl.only">Download Nobo only from this page. Do not trust copies from other sites.</p>
         <p class="dl-support"><span data-i18n="dl.support">Nobo is free. If it helps you,</span> <a id="dl-support" class="text-link" href="https://sociabuzz.com/lintarrezha/tribe" rel="noopener" data-i18n="dl.support.link">support the developer</a>.</p>
       </div>
 
-      <div class="dl-grid">
-        <div class="feature">
-          <h3 data-i18n="dl.sha.title">SHA-256 checksum</h3>
-          <div class="hash-box">
-            <code id="sha-value" data-i18n="dl.sha.pending">The checksum appears here when the release details load.</code>
-            <button type="button" id="sha-copy" class="chip" hidden data-i18n="dl.sha.copy">Copy</button>
-          </div>
-          <p class="muted small" data-i18n="dl.sha.how">To check your download, open PowerShell in the download folder, run this command, and compare the result with the checksum above.</p>
-          <pre class="cmd"><code id="hash-cmd">Get-FileHash .\NoboSetup.exe -Algorithm SHA256</code></pre>
-        </div>
-        <div class="feature" id="vt-card">
-          <h3 data-i18n="dl.vt.title">VirusTotal</h3>
-          <p class="muted" id="vt-pending" data-i18n="dl.vt.pending">The scan result is not available yet.</p>
-          <a class="text-link" id="vt-link" href="#" hidden rel="noopener" data-i18n="dl.vt.link">View the scan on VirusTotal</a>
-        </div>
-      </div>
-
       <h3 class="sub-title" data-i18n="dl.warn.title">If Windows shows a warning</h3>
-      <p class="section-sub" data-i18n="dl.warn.intro">The installer is not code-signed yet, so Windows and your browser may warn about it. If the checksum matches and you downloaded the file from here, you can continue with the steps below.</p>
+      <p class="section-sub" data-i18n="dl.warn.intro">The installer is not code-signed yet, so Windows and your browser may warn about it. If you downloaded it from this page, follow these steps.</p>
       <div class="dl-grid">
         <div class="feature">
           <h3 data-i18n="dl.warn.b.t">In your browser (Edge or Chrome)</h3>
@@ -328,7 +308,7 @@
       <div class="faq">
         <details class="faq-item">
           <summary data-i18n="faq.free.q">Is Nobo free?</summary>
-          <p data-i18n="faq.free.a">Yes. Nobo is free and open source under the MIT License. If you like it, you can support the developer, but nothing is locked behind a payment.</p>
+          <p data-i18n="faq.free.a">Yes. Nobo is free to use. If you like it, you can support the developer, but nothing is locked behind a payment.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.win.q">Which versions of Windows does it support?</summary>
@@ -352,7 +332,7 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.av.q">Windows or my antivirus flags the installer. What now?</summary>
-          <p data-i18n="faq.av.a">The installer is not code-signed yet, and new apps are sometimes flagged. Check that the SHA-256 checksum matches, and download only from this page or GitHub Releases. You can also upload the file to VirusTotal yourself. If something still looks wrong, report it on GitHub Issues.</p>
+          <p data-i18n="faq.av.a">The installer is not code-signed yet, and new apps are sometimes flagged. Download it only from this page. You can also upload the file to VirusTotal yourself.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.update.q">How do I update?</summary>
@@ -371,9 +351,8 @@
     <span>&copy; 2026 Nobo</span>
     <span class="footer-links">
       <a href="privacy.html" data-i18n="foot.privacy">Privacy</a>
-      <a id="foot-license" href="https://github.com/lintarrezha/Nobo/blob/main/LICENSE" rel="noopener" data-i18n="foot.license">License</a>
       <a id="foot-support" href="https://sociabuzz.com/lintarrezha/tribe" rel="noopener" data-i18n="foot.support">Support</a>
-      <a id="foot-issues" href="https://github.com/lintarrezha/Nobo/issues" rel="noopener" data-i18n="foot.bugs">Report a bug</a>
+      <a id="foot-issues" href="https://github.com/lintarrezha/Noboland/issues" rel="noopener" data-i18n="foot.bugs">Report a bug</a>
     </span>
     <p class="footer-note" data-i18n="foot.note">Nobo is an independent project and is not affiliated with or endorsed by Apple. “Dynamic Island” is a trademark of Apple Inc.</p>
   </footer>

@@ -1,4 +1,9 @@
-# Nobo Land (situs unduhan Nobo)
+# Nobo
+ 
+Website and downloads for Nobo, a floating island for Windows.
+ 
+https://lintarrezha.github.io/Noboland/
+ 
 
 Situs unduhan untuk [Nobo](https://github.com/lintarrezha/Nobo). HTML, CSS, dan JavaScript biasa
 (tanpa framework, tanpa build step). Bahasa: English dan Indonesia (tombol EN / ID).

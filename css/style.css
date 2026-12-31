@@ -629,3 +629,26 @@ html:not([lang="id"]) .only-id { display: none; }
 .island-wrap:has(.island[data-shape="notch"])::before, .mini-island[data-shape="notch"]::before { background: radial-gradient(circle at 0 100%, transparent 13.5px, #000 14px); }
 .island-wrap:has(.island[data-shape="notch"])::after, .mini-island[data-shape="notch"]::after { background: radial-gradient(circle at 100% 100%, transparent 13.5px, #000 14px); }
 .island[data-shape="notch"] .idle [data-battery-text], .mini-island[data-shape="notch"] [data-battery-text] { display: none; }
+
+/* ---------- Gerak dan suasana ---------- */
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; z-index: -1; left: 10%; right: 10%; top: 0; height: 520px; pointer-events: none; filter: blur(70px); opacity: 0.55;
+  background: radial-gradient(40% 50% at 30% 40%, #0a84ff66, transparent), radial-gradient(35% 45% at 70% 35%, #5e5ce666, transparent); animation: drift 12s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-6%) scale(1); } to { transform: translateX(6%) scale(1.12); } }
+.rv { opacity: 0; translate: 0 24px; transition: opacity 0.7s var(--ease), translate 0.7s var(--ease), transform 0.25s var(--ease), border-color 0.25s; }
+.rv.in { opacity: 1; translate: 0 0; }
+.features-grid > .feature:hover { transform: translateY(-5px); border-color: rgba(10, 132, 255, 0.6); }
+.mini-music .m-bar { background-size: 250% 100%; animation: play 7s linear infinite; }
+@keyframes play { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.mini-music .m-play { animation: beat 1.6s ease-in-out infinite; }
+.mini-capture .m-rec::after { animation: beat 1.2s ease-in-out infinite; }
+@keyframes beat { 50% { scale: 0.82; } }
+.mini-control b { animation: level 4s ease-in-out infinite alternate; transform-origin: bottom; }
+@keyframes level { from { filter: brightness(0.75); } to { filter: brightness(1.1); } }
+@media (prefers-reduced-motion: reduce) { .hero::before, .mini * , .mini *::after { animation: none !important; } }
+
+/* Pemilih bentuk di Customize */
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+.seg button { min-width: 112px; border: 0; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.25s var(--ease), color 0.25s var(--ease); }
+.seg button[aria-pressed="true"] { background: #fff; color: #000; }
+.stage, .mini-screen { border: 0; } /* tanpa garis 1px di atas notch */

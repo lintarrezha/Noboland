@@ -861,11 +861,24 @@
   bindEvents();
 
   // Dipakai i18n.js dan bagian Customize
+  // Tur otomatis: ganti tab sendiri sampai pengunjung menyentuh demo
+  var tourOn = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false, step = 0;
+  var tourTabs = ["home", "music", "control", "timer", "capture"];
+  function stopTour() { tourOn = false; }
+  ["pointerenter", "pointerdown", "keydown", "focusin"].forEach(function (ev) { stage.addEventListener(ev, stopTour, true); });
+  if (window.IntersectionObserver) new IntersectionObserver(function (l) { seen = l[0].isIntersecting; }, { threshold: 0.6 }).observe(stage);
+  setInterval(function () {
+    if (!tourOn || !seen || document.hidden) return;
+    openIsland();
+    setTab(tourTabs[step++ % tourTabs.length]);
+  }, 2800);
+
   window.NoboDemo = {
     refresh: updateClock,
     icon: icon,
     // Dipanggil dari kartu fitur: gulir ke demo, buka island, tampilkan tab
     showTab: function (id) {
+      stopTour();
       stage.scrollIntoView({ block: "center" });
       openIsland();
       setTab(id);
