@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | Nobo</title>
+  <meta name="description" content="What Nobo reads, stores and sends. Everything stays on your PC.">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="index,follow">
+  <!-- Ikon dan manifest (logo Nobo) -->
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- data-title-key dan data-desc-key: judul halaman ini diambil dari kamus (lihat i18n.js) -->
+<body data-title-key="priv.meta.title" data-desc-key="priv.meta.desc">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Nobo">
+        <img class="brand-mark" src="assets/nobo-logo-96.webp" width="28" height="28" alt="" decoding="async">
+        <span class="brand-name">Nobo</span>
+      </a>
+      <div class="nav-tools">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page prose" id="main">
+    <h1 data-i18n="priv.title">Privacy</h1>
+<div class="only-en">
+<p class="lead">Nobo keeps everything on your PC. It has no accounts, no analytics, no ads and no tracking, and it does not collect personal information.</p>
+<p class="muted small">Applies to Nobo 0.1.0. Last updated: 25 December 2026. The same text is in <a class="text-link" href="https://github.com/lintarrezha/Nobo/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a> in the repository.</p>
+
+<h2>The short version</h2>
+<ul>
+<li>The internet is used in only two cases: when you turn on <strong>lyrics</strong>, and when you press <strong>Check for updates</strong>.</li>
+<li>Nobo never records what you type in other apps, never reads your notifications, and never records sound from your microphone or speakers except in a screen recording that you start yourself.</li>
+<li>The microphone is off unless you turn it on, and then it is opened only while a recording runs.</li>
+<li>Anything sensitive that Nobo looks at (clipboard text, Bluetooth device names, names of apps using the microphone, your Wi-Fi network name) is kept in memory or shown on screen only. It is not saved to disk and not written to the log.</li>
+</ul>
+
+<h2>What leaves your PC</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">When</th><th scope="col">What is sent</th><th scope="col">To whom</th></tr></thead>
+<tbody>
+<tr><td>Lyrics are turned on (off by default)</td><td>The title, artist, album and length of the song that is playing</td><td>LRCLIB (lrclib.net), a community lyrics service</td></tr>
+<tr><td>You press <strong>Check for updates</strong></td><td>One plain request asking for the latest release</td><td>GitHub (api.github.com)</td></tr>
+</tbody>
+</table></div>
+<p>Both services can see your IP address, like any website you visit. Nothing else is sent. Check for updates never runs by itself. Lyrics requests happen only while lyrics are on. LRCLIB and GitHub have their own privacy practices, which Nobo does not control.</p>
+
+<h2>What Nobo stores on your PC</h2>
+<p>Nobo stores its own files in <code>%APPDATA%\Nobo\</code>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">File or folder</th><th scope="col">What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>settings.json</code></td><td>Your choices in Settings, such as island shape and scale, selected monitor, screenshot folder, the list of apps you told meeting mode to ignore, and, if you use the Battery saver card, your original Battery saver threshold so it can be put back</td></tr>
+<tr><td><code>todos.json</code></td><td>Your tasks</td></tr>
+<tr><td><code>shelf.json</code></td><td>The paths and names of files on your Shelf. Nobo does not copy or keep the files themselves</td></tr>
+<tr><td><code>timer-stats.json</code></td><td>A date and the number of focus sessions you finished that day</td></tr>
+<tr><td><code>lyrics\</code></td><td>Lyrics found for songs you played, so they do not have to be fetched again. Limited to 300 files and 20 MB, oldest removed first</td></tr>
+<tr><td><code>logs\</code></td><td>Technical logs (starts, errors), kept for 7 days</td></tr>
+</tbody>
+</table></div>
+<p>Screenshots are saved in the folder you chose (by default <code>Pictures\Nobo</code>) and screen recordings in <code>Videos\Captures</code>. They are never uploaded.</p>
+<p>The log never contains clipboard text, the text of lyrics, Bluetooth device names, or the names of apps using your microphone. If you share a log in a bug report, please look through it first anyway.</p>
+<p>If you choose <strong>Start with Windows</strong>, Nobo adds one value named <code>Nobo</code> under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>, which only affects your own Windows account. The installer and the Settings switch use the same value, and the uninstaller removes it.</p>
+
+<h2>What each feature looks at</h2>
+<p>Features marked <em>off by default</em> do nothing until you turn them on.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Feature</th><th scope="col">What it reads</th><th scope="col">Saved or sent?</th></tr></thead>
+<tbody>
+<tr><td>Smart collapse</td><td>A small picture of the screen area behind the island, to see whether the island would cover tabs or text</td><td>Analysed in memory only. Never saved or sent</td></tr>
+<tr><td>Music tab</td><td>What Windows reports as playing (title, artist, cover, position), and a single loudness number of the playing app to animate the visualizer. It does not read the sound itself</td><td>Not saved. Song details are sent to LRCLIB only if lyrics are on</td></tr>
+<tr><td>Mixer</td><td>The apps that are playing sound: their names and icons, and their volume</td><td>Not saved or sent</td></tr>
+<tr><td>Shelf</td><td>The files you drop on it (name, path, thumbnail)</td><td>Paths are saved in <code>shelf.json</code>. Files are only copied when you drag them out, never moved</td></tr>
+<tr><td>Clipboard history (<em>off by default</em>)</td><td>Your last 20 copied texts, up to 4,000 characters each. Copies that password managers mark as private are skipped</td><td>Memory only. Cleared when you turn it off or close Nobo. Never saved, logged or sent</td></tr>
+<tr><td>Control tab</td><td>Only while the tab is open: whether Wi-Fi and Bluetooth are on, the name of your Wi-Fi network (shown on the card), brightness, volume, the Windows theme and the Battery saver status</td><td>Not saved or sent. It changes a setting only when you press a card or move a slider</td></tr>
+<tr><td>Night light and Battery saver</td><td>Windows has no official switch for these, so Nobo edits the values Windows itself uses: a Night light registry value and the automatic Battery saver threshold</td><td>The original Battery saver threshold is kept in <code>settings.json</code> and restored when you turn it off</td></tr>
+<tr><td>Color picker</td><td>A still picture of the screen</td><td>Memory only. Not saved</td></tr>
+<tr><td>Device alerts (each has its own switch)</td><td>System volume and mute state, brightness of a laptop’s built-in screen, battery and charger state, and which paired Bluetooth devices are connected. Nobo does not scan for nearby devices or read their battery level</td><td>A device name is shown briefly. Never saved or logged</td></tr>
+<tr><td>Caps Lock badge (<em>off by default</em>)</td><td>Whether Caps Lock is on, about ten times per second. It reads no other key</td><td>Never recorded</td></tr>
+<tr><td>Meeting mode (<em>off by default</em>)</td><td>Which other apps have the microphone open, and their process names. It never listens to audio. During a meeting it can pause your music, and the optional mic button mutes or unmutes your default microphone for the whole system</td><td>Not saved or logged. Only the “apps that are not meetings” list you type yourself is saved</td></tr>
+<tr><td>Screenshots</td><td>The screen when you ask for a capture</td><td>Saved only in your folder</td></tr>
+<tr><td>Screen recording</td><td>The screen, plus system sound, plus the microphone only if you turn it on</td><td>Saved only in <code>Videos\Captures</code>. Never uploaded</td></tr>
+</tbody>
+</table></div>
+<p>Windows draws a yellow frame around a screen being recorded. This is a Windows privacy indicator and Nobo cannot turn it off.</p>
+
+<h2>Hiding the island from captures</h2>
+<p>By default the island is excluded from screenshots, recordings and screen sharing in apps that support that. You can turn this off in <strong>Settings &gt; Capture</strong>.</p>
+
+<h2>Your control</h2>
+<ul>
+<li><strong>Turn features off:</strong> every feature above that reads anything has its own switch in Settings. You can also hide the tabs you do not use in <strong>Settings &gt; Island &gt; Tabs</strong>.</li>
+<li><strong>Delete your data:</strong> close Nobo and delete <code>%APPDATA%\Nobo\</code>. The uninstaller also offers to do this, and keeps your data unless you say yes.</li>
+<li><strong>No account to close:</strong> there is no Nobo account and no server holding your data.</li>
+</ul>
+
+<h2>Open source</h2>
+<p>Nobo is open source under the <a class="text-link" href="https://github.com/lintarrezha/Nobo/blob/main/LICENSE" rel="noopener">MIT License</a>, so you can read exactly what it does in the <a class="text-link" href="https://github.com/lintarrezha/Nobo" rel="noopener">repository</a>.</p>
+
+<h2>Questions</h2>
+<p>If this notice changes, the new version appears on this page with an updated date. Questions or corrections: open an issue at <a class="text-link" href="https://github.com/lintarrezha/Nobo/issues" rel="noopener">GitHub Issues</a>.</p>
+</div>
+
+<div class="only-id">
+<p class="lead">Nobo menyimpan semuanya di PC-mu. Tidak ada akun, analitik, iklan, atau pelacakan, dan Nobo tidak mengumpulkan informasi pribadi.</p>
+<p class="muted small">Berlaku untuk Nobo 0.1.0. Terakhir diperbarui: 25 Desember 2026. Isi yang sama ada di <a class="text-link" href="https://github.com/lintarrezha/Nobo/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md</a> di repositori (dalam bahasa Inggris).</p>
+
+<h2>Versi singkat</h2>
+<ul>
+<li>Internet hanya dipakai dalam dua kasus: saat kamu menyalakan <strong>lirik</strong>, dan saat kamu menekan <strong>Check for updates</strong>.</li>
+<li>Nobo tidak pernah merekam apa yang kamu ketik di aplikasi lain, tidak pernah membaca notifikasimu, dan tidak pernah merekam suara dari mikrofon atau speaker kecuali dalam rekaman layar yang kamu mulai sendiri.</li>
+<li>Mikrofon mati kecuali kamu menyalakannya, dan itu pun hanya dibuka selama rekaman berjalan.</li>
+<li>Hal sensitif yang dilihat Nobo (teks clipboard, nama perangkat Bluetooth, nama aplikasi yang memakai mikrofon, nama jaringan Wi-Fi) hanya disimpan di memori atau ditampilkan di layar. Tidak disimpan ke disk dan tidak dicatat di log.</li>
+</ul>
+
+<h2>Apa yang keluar dari PC-mu</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Kapan</th><th scope="col">Apa yang dikirim</th><th scope="col">Ke siapa</th></tr></thead>
+<tbody>
+<tr><td>Lirik dinyalakan (mati secara bawaan)</td><td>Judul, artis, album, dan durasi lagu yang sedang diputar</td><td>LRCLIB (lrclib.net), layanan lirik komunitas</td></tr>
+<tr><td>Kamu menekan <strong>Check for updates</strong></td><td>Satu permintaan biasa untuk menanyakan rilis terbaru</td><td>GitHub (api.github.com)</td></tr>
+</tbody>
+</table></div>
+<p>Kedua layanan itu bisa melihat alamat IP-mu, seperti situs web lain yang kamu kunjungi. Tidak ada yang lain yang dikirim. Check for updates tidak pernah berjalan sendiri. Permintaan lirik hanya terjadi saat lirik menyala. LRCLIB dan GitHub punya kebijakan privasi sendiri yang tidak dikendalikan Nobo.</p>
+
+<h2>Apa yang disimpan Nobo di PC-mu</h2>
+<p>Nobo menyimpan file miliknya sendiri di <code>%APPDATA%\Nobo\</code>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">File atau folder</th><th scope="col">Isinya</th></tr></thead>
+<tbody>
+<tr><td><code>settings.json</code></td><td>Pilihanmu di Settings, seperti bentuk dan skala island, monitor yang dipilih, folder screenshot, daftar aplikasi yang kamu minta diabaikan mode rapat, dan, bila kamu memakai kartu Battery saver, ambang Battery saver aslimu supaya bisa dikembalikan</td></tr>
+<tr><td><code>todos.json</code></td><td>Tugas-tugasmu</td></tr>
+<tr><td><code>shelf.json</code></td><td>Jalur dan nama file yang ada di Shelf. Nobo tidak menyalin atau menyimpan file itu sendiri</td></tr>
+<tr><td><code>timer-stats.json</code></td><td>Tanggal dan jumlah sesi fokus yang kamu selesaikan pada hari itu</td></tr>
+<tr><td><code>lyrics\</code></td><td>Lirik yang ditemukan untuk lagu yang kamu putar, supaya tidak perlu diambil lagi. Dibatasi 300 file dan 20 MB, yang tertua dihapus lebih dulu</td></tr>
+<tr><td><code>logs\</code></td><td>Log teknis (start, error), disimpan 7 hari</td></tr>
+</tbody>
+</table></div>
+<p>Screenshot disimpan di folder pilihanmu (bawaannya <code>Pictures\Nobo</code>) dan rekaman layar di <code>Videos\Captures</code>. Keduanya tidak pernah diunggah.</p>
+<p>Log tidak pernah berisi teks clipboard, teks lirik, nama perangkat Bluetooth, atau nama aplikasi yang memakai mikrofonmu. Kalau kamu membagikan log di laporan bug, tetap periksa dulu isinya.</p>
+<p>Kalau kamu memilih <strong>Start with Windows</strong>, Nobo menambahkan satu nilai bernama <code>Nobo</code> di <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>, yang hanya berlaku untuk akun Windows-mu sendiri. Installer dan sakelar di Settings memakai nilai yang sama, dan uninstaller menghapusnya.</p>
+
+<h2>Apa yang dilihat tiap fitur</h2>
+<p>Fitur yang ditandai <em>mati secara bawaan</em> tidak melakukan apa-apa sampai kamu menyalakannya.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Fitur</th><th scope="col">Apa yang dibaca</th><th scope="col">Disimpan atau dikirim?</th></tr></thead>
+<tbody>
+<tr><td>Smart collapse</td><td>Gambar kecil area layar di belakang island, untuk melihat apakah island akan menutupi tab atau teks</td><td>Dianalisis di memori saja. Tidak pernah disimpan atau dikirim</td></tr>
+<tr><td>Tab Music</td><td>Apa yang dilaporkan Windows sedang diputar (judul, artis, cover, posisi), dan satu angka tingkat suara dari aplikasi yang memutar untuk menganimasikan visualizer. Suaranya sendiri tidak dibaca</td><td>Tidak disimpan. Detail lagu hanya dikirim ke LRCLIB bila lirik menyala</td></tr>
+<tr><td>Mixer</td><td>Aplikasi yang sedang mengeluarkan suara: nama dan ikonnya, serta volumenya</td><td>Tidak disimpan atau dikirim</td></tr>
+<tr><td>Shelf</td><td>File yang kamu taruh di sana (nama, jalur, thumbnail)</td><td>Jalur disimpan di <code>shelf.json</code>. File hanya disalin saat kamu menyeretnya keluar, tidak pernah dipindahkan</td></tr>
+<tr><td>Riwayat clipboard (<em>mati secara bawaan</em>)</td><td>20 teks terakhir yang kamu salin, maksimal 4.000 karakter per teks. Salinan yang ditandai privat oleh pengelola kata sandi dilewati</td><td>Hanya di memori. Dihapus saat kamu mematikannya atau menutup Nobo. Tidak pernah disimpan, dicatat di log, atau dikirim</td></tr>
+<tr><td>Tab Control</td><td>Hanya saat tab terbuka: apakah Wi-Fi dan Bluetooth menyala, nama jaringan Wi-Fi (tampil di kartu), kecerahan, volume, tema Windows, dan status Battery saver</td><td>Tidak disimpan atau dikirim. Pengaturan hanya diubah saat kamu menekan kartu atau menggeser slider</td></tr>
+<tr><td>Night light dan Battery saver</td><td>Windows tidak punya sakelar resmi untuk keduanya, jadi Nobo mengubah nilai yang dipakai Windows sendiri: nilai registry Night light dan ambang Battery saver otomatis</td><td>Ambang Battery saver asli disimpan di <code>settings.json</code> dan dikembalikan saat kamu mematikannya</td></tr>
+<tr><td>Color picker</td><td>Gambar diam dari layar</td><td>Hanya di memori. Tidak disimpan</td></tr>
+<tr><td>Notifikasi perangkat (masing-masing punya sakelar sendiri)</td><td>Volume sistem dan status mute, kecerahan layar bawaan laptop, status baterai dan pengisi daya, serta perangkat Bluetooth yang terhubung. Nobo tidak memindai perangkat di sekitar atau membaca baterainya</td><td>Nama perangkat tampil sebentar. Tidak pernah disimpan atau dicatat di log</td></tr>
+<tr><td>Lencana Caps Lock (<em>mati secara bawaan</em>)</td><td>Apakah Caps Lock menyala, sekitar sepuluh kali per detik. Tidak ada tombol lain yang dibaca</td><td>Tidak pernah direkam</td></tr>
+<tr><td>Mode rapat (<em>mati secara bawaan</em>)</td><td>Aplikasi lain mana yang membuka mikrofon, dan nama prosesnya. Tidak pernah mendengarkan audio. Saat rapat, musikmu bisa dijeda, dan tombol mic opsional membisukan atau membunyikan mikrofon default untuk seluruh sistem</td><td>Tidak disimpan atau dicatat di log. Hanya daftar “aplikasi yang bukan rapat” yang kamu ketik sendiri yang disimpan</td></tr>
+<tr><td>Screenshot</td><td>Layar saat kamu meminta pengambilan gambar</td><td>Hanya disimpan di foldermu</td></tr>
+<tr><td>Rekam layar</td><td>Layar, plus suara sistem, plus mikrofon hanya bila kamu menyalakannya</td><td>Hanya disimpan di <code>Videos\Captures</code>. Tidak pernah diunggah</td></tr>
+</tbody>
+</table></div>
+<p>Windows menggambar bingkai kuning di sekeliling layar yang sedang direkam. Itu penanda privasi dari Windows dan Nobo tidak bisa mematikannya.</p>
+
+<h2>Menyembunyikan island dari tangkapan layar</h2>
+<p>Secara bawaan island dikecualikan dari screenshot, rekaman layar, dan berbagi layar di aplikasi yang mendukungnya. Kamu bisa mematikannya di <strong>Settings &gt; Capture</strong>.</p>
+
+<h2>Kendalimu</h2>
+<ul>
+<li><strong>Matikan fitur:</strong> setiap fitur di atas yang membaca sesuatu punya sakelar sendiri di Settings. Kamu juga bisa menyembunyikan tab yang tidak dipakai di <strong>Settings &gt; Island &gt; Tabs</strong>.</li>
+<li><strong>Hapus datamu:</strong> tutup Nobo dan hapus <code>%APPDATA%\Nobo\</code>. Uninstaller juga menawarkan hal ini, dan menyimpan datamu kecuali kamu menjawab ya.</li>
+<li><strong>Tidak ada akun yang perlu ditutup:</strong> tidak ada akun Nobo dan tidak ada server yang menyimpan datamu.</li>
+</ul>
+
+<h2>Open source</h2>
+<p>Nobo open source dengan <a class="text-link" href="https://github.com/lintarrezha/Nobo/blob/main/LICENSE" rel="noopener">Lisensi MIT</a>, jadi kamu bisa membaca persis apa yang dilakukannya di <a class="text-link" href="https://github.com/lintarrezha/Nobo" rel="noopener">repositori</a>.</p>
+
+<h2>Pertanyaan</h2>
+<p>Kalau pemberitahuan ini berubah, versi barunya muncul di halaman ini dengan tanggal yang diperbarui. Pertanyaan atau koreksi: buka issue di <a class="text-link" href="https://github.com/lintarrezha/Nobo/issues" rel="noopener">GitHub Issues</a>.</p>
+</div>
+
+    <p><a class="text-link" href="index.html" data-i18n="priv.back">Back to home</a></p>
+  </main>
+
+  <footer class="footer">
+    <span>&copy; 2026 Nobo</span>
+    <span class="footer-links">
+      <a id="foot-license" href="https://github.com/lintarrezha/Nobo/blob/main/LICENSE" rel="noopener" data-i18n="foot.license">License</a>
+      <a id="foot-support" href="https://sociabuzz.com/lintarrezha/tribe" rel="noopener" data-i18n="foot.support">Support</a>
+      <a id="foot-issues" href="https://github.com/lintarrezha/Nobo/issues" rel="noopener" data-i18n="foot.bugs">Report a bug</a>
+    </span>
+    <p class="footer-note" data-i18n="foot.note">Nobo is an independent project and is not affiliated with or endorsed by Apple. &ldquo;Dynamic Island&rdquo; is a trademark of Apple Inc.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
